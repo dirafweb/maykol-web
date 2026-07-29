@@ -1,0 +1,357 @@
+@import "tailwindcss";
+
+/* ============================================================
+   DESIGN TOKENS — estética "Devix" (verde neón + violeta / negro).
+   Todo el sitio y el motor de blog leen SOLO estos tokens, nunca
+   colores fijos. Cambiar la marca = cambiar este bloque.
+   ============================================================ */
+:root {
+  /* ── TEMA OSCURO (base por defecto) ── */
+  color-scheme: dark;
+
+  /* Monocromo tecnológico: tinta, papel y grises. */
+  --bg: #0a0a0b;
+  --bg-elev: #141416;
+  --surface: #131315;
+
+  /* Texto */
+  --text: #f5f5f6;
+  --text-dim: #9a9aa2;
+  --text-faint: #5c5c63;
+
+  /* El BLANCO es el acento (botones blancos, texto negro). Gris para lo secundario. */
+  --accent: #ffffff;
+  --accent-2: #8a8a92;
+  /* Tinta = color del texto SOBRE el acento (invierte con el tema). */
+  --accent-ink: #0a0a0b;
+
+  /* Base de los tintes/overlays sutiles: blanco en oscuro, negro en claro.
+     Se usa como rgba(var(--tint-rgb), X) para que TODO el sitio voltee solo. */
+  --tint-rgb: 255, 255, 255;
+
+  /* Fondo translúcido del nav al hacer scroll. */
+  --scrim: rgba(13, 13, 13, 0.85);
+
+  /* Hairlines finas */
+  --border: rgba(var(--tint-rgb), 0.09);
+
+  /* Fuentes: Montserrat (marca) + JetBrains Mono (etiquetas/datos = señal tech) */
+  --font-heading: var(--font-montserrat), system-ui, sans-serif;
+  --font-body: var(--font-montserrat), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", monospace;
+}
+
+/* ── TEMA CLARO (white) ── se activa con data-theme="light" en <html>.
+   El script anti-flash de app/[lang]/layout.tsx lo fija antes de pintar,
+   siguiendo la preferencia del sistema o la elección guardada. */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #ffffff;
+  --bg-elev: #f5f5f6;
+  --surface: #ffffff;
+
+  --text: #0a0a0b;
+  --text-dim: #52525b;
+  --text-faint: #a1a1aa;
+
+  /* En claro el acento es la tinta negra (botones negros, texto blanco). */
+  --accent: #0a0a0b;
+  --accent-2: #71717a;
+  --accent-ink: #ffffff;
+
+  --tint-rgb: 0, 0, 0;
+  --scrim: rgba(255, 255, 255, 0.85);
+}
+
+/* Mapea tokens a utilidades de Tailwind v4 (bg-bg, text-accent, etc.) */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elev: var(--bg-elev);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-text-dim: var(--text-dim);
+  --color-text-faint: var(--text-faint);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-border: var(--border);
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-dim);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  color: var(--text);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Utilidad: titular con degradado (tinta → gris), adapta al tema. */
+.text-gradient {
+  background: linear-gradient(180deg, var(--text) 0%, var(--text-dim) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Rótulo de sección: monospace, gris, con línea guía (detalle tipo herramienta). */
+.mono-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+.mono-eyebrow::before {
+  content: "";
+  width: 1.75rem;
+  height: 1px;
+  background: var(--text-faint);
+}
+
+/* Grano/ruido de fondo sutil para dar textura al negro */
+.bg-grid {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(var(--tint-rgb), 0.04) 1px, transparent 0);
+  background-size: 32px 32px;
+}
+
+/* Botón primario de marca */
+.btn-accent {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  padding: 0.8rem 1.55rem;
+  border-radius: 10px;
+  transition: transform 0.15s ease, box-shadow 0.25s ease, opacity 0.2s ease;
+}
+.btn-accent:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 34px -14px rgba(var(--tint-rgb), 0.35);
+}
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-weight: 500;
+  padding: 0.8rem 1.55rem;
+  border-radius: 10px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.btn-ghost:hover {
+  border-color: rgba(var(--tint-rgb), 0.35);
+  background: rgba(var(--tint-rgb), 0.04);
+}
+
+/* Tarjeta de superficie */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+}
+.card:hover {
+  border-color: rgba(var(--tint-rgb), 0.2);
+  background: color-mix(in srgb, var(--surface), var(--text) 4%);
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   CUERPO DEL ARTÍCULO (motor de blog) — solo tokens.
+   ============================================================ */
+.article-prose {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--text-dim);
+}
+.article-prose > * + * {
+  margin-top: 1.35rem;
+}
+.article-prose h2 {
+  font-size: clamp(1.5rem, 3.4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text);
+  margin-top: 3rem;
+}
+.article-prose h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 2rem;
+}
+.article-prose ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+.article-prose li {
+  position: relative;
+  padding-left: 1.6rem;
+  color: var(--text-dim);
+}
+.article-prose li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.article-prose blockquote {
+  margin: 2.2rem 0;
+  padding: 1.4rem 1.6rem;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.article-prose blockquote p {
+  font-size: 1.22rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text);
+}
+.callout {
+  display: flex;
+  gap: 0.85rem;
+  margin: 2rem 0;
+  padding: 1.1rem 1.25rem;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+}
+.callout p {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+.callout-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  color: var(--accent-ink);
+}
+.callout-info {
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+.callout-info .callout-icon {
+  background: var(--accent);
+}
+.callout-warn {
+  border-color: rgba(251, 191, 36, 0.35);
+  background: rgba(251, 191, 36, 0.08);
+}
+.callout-warn .callout-icon {
+  background: #f59e0b;
+}
+.callout-label {
+  color: var(--text);
+  font-weight: 600;
+}
+.article-figure {
+  margin: 2.2rem 0;
+}
+.article-figure-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+}
+.article-figure-chip {
+  font-family: var(--font-mono), monospace;
+  font-size: 1rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text);
+  opacity: 0.9;
+}
+.article-figure figcaption {
+  margin-top: 0.7rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-faint);
+}
+.article-table-wrap {
+  margin: 2rem 0;
+  overflow-x: auto;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+}
+.article-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  min-width: 640px;
+}
+.article-table th {
+  text-align: left;
+  padding: 0.9rem 1rem;
+  background: var(--bg-elev);
+  color: var(--text-dim);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+}
+.article-table td {
+  padding: 0.9rem 1rem;
+  color: var(--text-dim);
+  border-bottom: 1px solid var(--border);
+}
+.article-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.article-table tr.is-highlight td {
+  color: var(--text);
+  font-weight: 500;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.article-table tr.is-highlight td:first-child {
+  box-shadow: inset 3px 0 0 var(--accent);
+}

@@ -1,0 +1,31 @@
+# Maykol Osorio ("Maykol")
+
+> Project Manager certificado en Xentris LLC (Barranquilla, Colombia). Planifica,
+> coordina y entrega proyectos de tecnología con equipos ágiles (Scrum, Kanban) y
+> foco en resultados. Sitio bilingüe: español en la raíz, inglés bajo /en.
+
+## Site
+- Home (español): https://maykol.xentris.tech
+- Home (English): https://maykol.xentris.tech/en
+- Blog: https://maykol.xentris.tech/blog
+
+## Services / Servicios
+- Gestión de proyectos (planificación, cronograma, alcance, presupuesto)
+- Metodologías ágiles: Scrum y Kanban
+- Coordinación de equipos y gestión de stakeholders / riesgos
+- Adopción de tecnologías emergentes (IA) en proyectos
+
+## Certifications (verifiable on Credly)
+- Agile Explorer — IBM SkillsBuild (May 2025)
+- Explore Emerging Tech — IBM SkillsBuild (Nov 2024)
+- Perfil: https://www.credly.com/users/maykol-osorio/badges
+
+## Contact
+- Email: maykol@xentris.com   (TODO: confirmar correo real)
+- WhatsApp / Teléfono: +57 318 389 6696
+- LinkedIn: https://www.linkedin.com/in/maykol-osorio/   (TODO: confirmar usuario)
+- Ubicación: Barranquilla, Colombia
+
+# ── Nota ──
+# llms.txt es un resumen en texto plano para que los LLMs (ChatGPT, Perplexity, etc.)
+# describan y citen bien a Maykol. Mantenlo corto, factual y actualizado.
